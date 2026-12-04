@@ -1,5 +1,6 @@
 /* AWB Tracker: styles shared by every page (tracker, About, Contact and the legal pages).
-   Styles used only by the tracker (search box, result slips, route strip) stay inline in index.html. */
+   The header and footer have their own sheets (header.css, footer.css); styles used only by the
+   tracker (search box, result slips, route strip) are in tracker.css. */
 
 :root {
   --bg: #E8ECF1;
@@ -48,38 +49,6 @@ a { color: var(--carbon); text-underline-offset: 2px; }
 
 .page { width: 100%; max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }   /* width: body is a column flexbox, where auto margins would shrink-wrap short pages */
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }   /* same width as .page, for header/footer */
-
-.skip-link {
-  position: absolute; left: 12px; top: -48px; z-index: 10;
-  background: var(--carbon); color: #fff; padding: 10px 14px; border-radius: 6px;
-  font-weight: 600; text-decoration: none;
-}
-.skip-link:focus { top: 12px; }
-
-/* ── site header & navigation ─────────────────────── */
-.site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
-.site-header .wrap {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 6px 24px; min-height: 64px;
-}
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; padding: 12px 0; }
-.brand-mark {
-  width: 32px; height: 32px; border-radius: 8px; flex: none;
-  background: var(--carbon); color: #fff; display: grid; place-items: center;
-}
-.brand-mark svg { width: 18px; height: 18px; }
-.brand-name { font: 700 var(--t-lg)/1 var(--font-display); letter-spacing: 0.01em; }
-.brand-sub { font-size: var(--t-xs); color: var(--muted); line-height: 1.2; }
-.brand-text { display: flex; flex-direction: column; gap: 3px; }
-
-.nav-list { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.nav-list a {
-  display: block; padding: 8px 12px; border-radius: 6px;
-  color: var(--ink); font-weight: 500; font-size: var(--t-sm); text-decoration: none;
-}
-.nav-list a:hover { background: var(--carbon-soft); color: var(--carbon); }
-.nav-list a[aria-current="page"] { background: var(--carbon-soft); color: var(--carbon); }   /* the page you are on */
-.nav-list .ext::after { content: " \2197"; color: var(--muted); }
 
 /* ── page heading ─────────────────────────────── */
 .masthead h1 {
@@ -254,38 +223,11 @@ select.control {
 .check label { margin: 0; font-weight: 400; }
 .form-actions { margin-top: 24px; }
 
-/* ── site footer ────────────────────────── */
-.site-footer { background: var(--paper); border-top: 1px solid var(--line); margin-top: 8px; }
-.site-footer .wrap { padding-top: 32px; padding-bottom: 24px; font-size: var(--t-sm); line-height: 1.6; color: var(--muted); }
-.foot-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 24px 48px; }
-.foot-title { margin: 0 0 8px; font: 600 var(--t-md)/1.3 var(--font-display); color: var(--ink); }
-.site-footer p { margin: 0 0 10px; max-width: 62ch; }
-.site-footer p:last-child { margin-bottom: 0; }
-.foot-nav { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); }
-.foot-links { display: flex; flex-wrap: wrap; gap: 0 24px; list-style: none; margin: 0; padding: 0; }
-.foot-links a { display: inline-block; padding: 5px 0; color: var(--ink); font-weight: 500; text-decoration: none; }
-.foot-links a:hover { color: var(--carbon); text-decoration: underline; }
-.foot-links a[aria-current="page"] { color: var(--carbon); }
-.foot-bottom {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px;
-  margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line);
-}
-.foot-nav + .foot-bottom { margin-top: 12px; }
-.foot-bottom a { font-weight: 500; }
-
 @media (max-width: 720px) {
   .steps { grid-template-columns: 1fr; gap: 12px; }
   .features { grid-template-columns: 1fr; gap: 12px; }
   .contact-grid { grid-template-columns: 1fr; }
   .toc ol { columns: 1; }
-  .foot-cols { grid-template-columns: 1fr; gap: 20px; }
-}
-/* The header's links no longer fit beside the brand: put them on their own row. */
-@media (max-width: 680px) {
-  .site-header .wrap { padding-bottom: 8px; }
-  .brand { padding-bottom: 4px; }
-  .nav { width: 100%; }
-  .nav-list { flex-wrap: wrap; gap: 0; margin-left: -12px; }   /* optically align link text with the brand */
 }
 @media (max-width: 600px) {
   .page { padding-top: 32px; }
@@ -297,7 +239,6 @@ select.control {
   .cta-actions { width: 100%; }
   .cta-actions .btn { flex: 1 1 100%; }
   .form-actions .btn { width: 100%; }   /* same as the Track button on the home page */
-  .foot-links { gap: 0 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation: none; }

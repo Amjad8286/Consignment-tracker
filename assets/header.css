@@ -1,0 +1,42 @@
+/* AWB Tracker: the site header (markup in header.js). Loaded by every page, after site.css,
+   which has the colour and type tokens and the .wrap width used here. */
+
+.skip-link {
+  position: absolute; left: 12px; top: -48px; z-index: 10;
+  background: var(--carbon); color: #fff; padding: 10px 14px; border-radius: 6px;
+  font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* ── site header & navigation ─────────────────────── */
+.site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px 24px; min-height: 64px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; padding: 12px 0; }
+.brand-mark {
+  width: 32px; height: 32px; border-radius: 8px; flex: none;
+  background: var(--carbon); color: #fff; display: grid; place-items: center;
+}
+.brand-mark svg { width: 18px; height: 18px; }
+.brand-name { font: 700 var(--t-lg)/1 var(--font-display); letter-spacing: 0.01em; }
+.brand-sub { font-size: var(--t-xs); color: var(--muted); line-height: 1.2; }
+.brand-text { display: flex; flex-direction: column; gap: 3px; }
+
+.nav-list { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nav-list a {
+  display: block; padding: 8px 12px; border-radius: 6px;
+  color: var(--ink); font-weight: 500; font-size: var(--t-sm); text-decoration: none;
+}
+.nav-list a:hover { background: var(--carbon-soft); color: var(--carbon); }
+.nav-list a[aria-current="page"] { background: var(--carbon-soft); color: var(--carbon); }   /* the page you are on */
+.nav-list .ext::after { content: " \2197"; color: var(--muted); }
+
+/* The header's links no longer fit beside the brand: put them on their own row. */
+@media (max-width: 680px) {
+  .site-header .wrap { padding-bottom: 8px; }
+  .brand { padding-bottom: 4px; }
+  .nav { width: 100%; }
+  .nav-list { flex-wrap: wrap; gap: 0; margin-left: -12px; }   /* optically align link text with the brand */
+}

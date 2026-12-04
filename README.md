@@ -41,14 +41,38 @@ All styles and scripts are in `assets/`. The HTML pages contain no inline `<styl
 
 | File | Used by | Contents |
 |---|---|---|
-| `assets/site.css` | every page | Colour and type tokens, header, footer, buttons, panels, and the About, Contact and legal-page components. |
+| `assets/site.css` | every page | Colour and type tokens, base layout, buttons, panels, and the About, Contact and legal-page components. |
+| `assets/header.js`, `assets/header.css` | every page | The shared header: skip link, brand and main navigation. |
+| `assets/footer.js`, `assets/footer.css` | every page | The shared footer, including its links and the current year. |
 | `assets/tracker.css` | `index.html` | The search box, result slips and route strip. |
-| `assets/site.js` | every page | Keeps the footer year current. |
 | `assets/tracker.js` | `index.html` | The tracker itself (calls `/api/track`). |
 | `assets/contact.js` | `contact.html` | Contact form validation and sending. |
 
-The header and footer are repeated in each page (there is no build step that assembles pages), so when you add or
-rename a link, change it in all six. The link for the page you are on carries `aria-current="page"`.
+### Header and footer
+
+The header and footer exist once, in `assets/header.js` and `assets/footer.js`. Edit them there and every page
+changes. The link for the page you are on gets `aria-current="page"` automatically, and on the home page "Track" and
+"How to use" scroll within the page, so a search on screen isn't lost.
+
+A new page needs this much:
+
+```html
+<head>
+  …
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/header.css">
+  <link rel="stylesheet" href="assets/footer.css">
+</head>
+<body>
+  <script src="assets/header.js"></script>
+  <main class="page" id="main">…</main>
+  <script src="assets/footer.js"></script>
+</body>
+```
+
+Each script writes its markup where its tag is, so keep the tags in those places and don't add `defer`, `async` or
+`type="module"`. Nothing is fetched and there is no build step, so this works from disk too. It does need
+JavaScript: with scripts turned off, pages show their content without the header and footer.
 
 ## Deploy to Netlify
 
@@ -59,7 +83,7 @@ The same relay runs on Netlify as a serverless function, so nothing has to stay 
 | `relay.js` | The courier logic (search, parsing, validation), shared by the two files below. |
 | `server.js` | Local server: `node server.js`. |
 | `netlify/functions/track.mjs` | Netlify Function serving `/api/track` and `/api/health`, with the same JSON as the local API. |
-| `scripts/build-netlify.js` | Build step: writes `dist/` with every `*.html` page and `assets/`, and blanks the relay address in `index.html`, so the page calls `/api/track` on its own site. Only these files are published. It also warns about any `[Placeholder]` left in a page (see [Before you go live](#before-you-go-live)). |
+| `scripts/build-netlify.js` | Build step: writes `dist/` with every `*.html` page and `assets/`, and blanks the relay address in `index.html`, so the page calls `/api/track` on its own site. Only these files are published. It also warns about any `[Placeholder]` left in a page, the header or the footer (see [Before you go live](#before-you-go-live)). |
 | `netlify.toml` | Build command, publish folder, functions folder and basic security headers. |
 
 **Option A: Netlify CLI (no Git remote needed)**
@@ -139,8 +163,8 @@ Also check:
 * **Who runs the site.** The pages describe AWB Tracker as an independent tool that relays the courier's public
   tracking (as the "official page" wording on the tracker already does), hosted on Netlify, with fonts from Google
   Fonts. If the courier itself runs the site, or it is hosted elsewhere, edit the "we are not the courier" and hosting
-  sentences in the About, Disclaimer, Terms and Privacy pages. The footer's "© Tirupati Courier Services Pvt. Ltd." is
-  unchanged from before.
+  sentences in the About, Disclaimer, Terms and Privacy pages. The footer's "© Tirupati Courier Services Pvt. Ltd."
+  (in `assets/footer.js`) is unchanged from before.
 * **Privacy Policy accuracy.** It says the site sets no cookies and uses no analytics or advertising. If you add
   analytics, ads or other third-party services, update the policy first.
 * **Legal review.** The Disclaimer, Privacy Policy and Terms are plain-language general text, not legal advice. Have them

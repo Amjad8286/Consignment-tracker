@@ -1,8 +1,6 @@
 /* AWB Tracker: styles used only by the tracker page (index.html): search box, result slips, route strip.
-   Shared styles (tokens, base, header, buttons, panels, steps, footer) are in site.css. */
-
-/* Shared styles (tokens, base, header, buttons, panels, steps, footer) live in assets/site.css.
-   Only what the tracker itself needs is below. */
+   Shared styles (tokens, base, buttons, panels, steps) are in site.css; the header and footer
+   are in header.css and footer.css. */
 
 /* ── search ─────────────────────────────── */
 .search { margin-top: 28px; }
