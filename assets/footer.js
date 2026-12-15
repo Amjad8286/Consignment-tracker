@@ -15,10 +15,10 @@
   <div class="wrap">
     <div class="foot-cols">
       <div>
-        <h2 class="foot-title">Tirupati Courier Services Pvt. Ltd.</h2>
-        <p>Follow your shipment from booking to delivery. Enter the 12-digit AWB number from your booking receipt to see its route, current status and full tracking history.</p>
-        <p>Details are shown as recorded in the courier’s tracking system. If a status looks out of date, use Refresh or check again a little later.</p>
-      </div>
+        <h2 class="foot-title">Tirupati Courier Tracker</h2>
+        <p>This website was developed solely to provide convenient tracking for your Shree Tirupati Courier shipments. The single purpose of this AWB Tracker is to allow you to check your delivery status easily.</p>
+        <p>If any individual, company, or legal entity has any concerns or issues regarding the domain name or website, please <a href="tirupaticourier.in/contact.html">contact us.</a></p>
+        </div>
       <div>
         <h2 class="foot-title">Need help?</h2>
         <p>For any query about a shipment, contact the help desk number shown with your tracking result, or visit <a href="https://www.shreetirupaticourier.net" target="_blank" rel="noopener noreferrer">shreetirupaticourier.net</a>.</p>
