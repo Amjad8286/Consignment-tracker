@@ -89,7 +89,7 @@ a { color: var(--carbon); text-underline-offset: 2px; }
 
 /* ── panels, key/value facts and numbered steps ─────────────────── */
 .panel {
-  background: var(--paper); border-radius: 6px; padding: 28px;
+  background: var(--paper); border-radius: 6px; padding: 15px;
   border: 1.5px solid var(--line);
 }
 .panel h2 { margin: 0 0 6px; font: 600 var(--t-lg)/1.25 var(--font-display); }
@@ -111,7 +111,7 @@ a { color: var(--carbon); text-underline-offset: 2px; }
 }
 .steps li {
   background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
-  padding: 18px 18px 16px;
+  padding: 15px;
 }
 .steps .n {
   display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
