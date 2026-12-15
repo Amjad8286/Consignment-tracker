@@ -56,7 +56,7 @@ a { color: var(--carbon); text-underline-offset: 2px; }
   letter-spacing: -0.01em;
   margin: 0 0 8px;
 }
-.masthead p { margin: 0; color: var(--muted); max-width: 60ch; }
+/*.masthead p { margin: 0; color: var(--muted); max-width: 60ch; }*/
 .masthead .meta { margin-top: 12px; font-size: var(--t-sm); }   /* "Last updated" line on legal pages */
 
 /* ── buttons ─────────────────────────────── */
