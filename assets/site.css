@@ -47,7 +47,7 @@ a { color: var(--carbon); text-underline-offset: 2px; }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-.page { width: 100%; max-width: 860px; margin: 0 auto; padding: 30px 0px 30px; }   /* width: body is a column flexbox, where auto margins would shrink-wrap short pages */
+.page { width: 100%; max-width: 860px; margin: 0 auto; padding: 20px 20px 30px; }   /* width: body is a column flexbox, where auto margins would shrink-wrap short pages */
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }   /* same width as .page, for header/footer */
 
 /* ── page heading ─────────────────────────────── */
