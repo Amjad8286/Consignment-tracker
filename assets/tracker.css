@@ -3,7 +3,7 @@
    are in header.css and footer.css. */
 
 /* ── search ─────────────────────────────── */
-.search { margin-top: 28px; }
+.search { margin-top: 20px; }
 .search label { display: block; font-weight: 600; margin-bottom: 8px; }
 .search-row { display: flex; gap: 10px; }
 .search input {
