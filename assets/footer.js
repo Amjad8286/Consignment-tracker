@@ -20,7 +20,7 @@
         <p>If any individual, company, or legal entity has any concerns or issues regarding the domain name or website, please <a href="contact.html">contact us.</a></p>
         </div>
       <div>
-        <h2 class="foot-title">Need help?</h2>
+        <h2 class="foot-title">Need Help?</h2>
         <p>For any query about a shipment, contact the help desk number shown with your tracking result, or visit <a href="https://www.shreetirupaticourier.net" target="_blank" rel="noopener noreferrer">shreetirupaticourier.net</a>.</p>
       </div>
     </div>
