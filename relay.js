@@ -24,7 +24,7 @@
 'use strict';
 
 // ───────────────────────────── configuration ─────────────────────────────
-const UPSTREAM = (process.env.UPSTREAM || 'https://www.shreetirupaticourier.net').replace(/\/+$/, '');
+const UPSTREAM = ((typeof process !== 'undefined' && process.env && process.env.UPSTREAM) || 'https://www.shreetirupaticourier.net').replace(/\/+$/, '');
 const UPSTREAM_HOST = new URL(UPSTREAM).hostname;
 const UPSTREAM_TIMEOUT_MS = 20000;
 const FORM_STATE_TTL_MS = 10 * 60 * 1000; // reuse ViewState for 10 min, refresh on failure

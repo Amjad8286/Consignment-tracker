@@ -116,6 +116,18 @@ Things to know about the hosted version:
   relay address, and it changes it in `dist/`, never in `index.html`.
 * **Local test of the Netlify setup:** `npm run build`, then `npx netlify-cli dev --dir dist`.
 
+## Deploy to Cloudflare
+
+The site also runs as a Cloudflare Worker (`consignment-tracker`): `wrangler.jsonc` runs the same build step, serves
+`dist/` as static assets and sends `/api/*` to `cloudflare/worker.mjs`, which uses the same `relay.js`.
+
+* **Git:** push to the connected branch. The deploy command is `npx wrangler deploy`; no build command is needed.
+* **Without Git:** `npx wrangler login` once, then `npx wrangler deploy`.
+
+Check it by opening `/api/health` and `/?awb=171100087119` on the live site. Local `wrangler dev` serves the pages and
+API, but its TLS stack can't connect to the courier's server, so test real searches with `node server.js`.
+The contact form uses Netlify Forms and does not deliver messages on Cloudflare.
+
 ## Contact form
 
 `contact.html` is a [Netlify Forms](https://docs.netlify.com/forms/setup/) form. The page carries `data-netlify="true"`
