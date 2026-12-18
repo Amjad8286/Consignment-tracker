@@ -122,7 +122,7 @@ a { color: var(--carbon); text-underline-offset: 2px; }
 .steps p { margin: 0; font-size: var(--t-sm); color: var(--muted); }
 
 /* ── content pages: sections, prose, callouts ─────────────────────── */
-.section { margin-top: 48px; scroll-margin-top: 16px; }
+.section { margin-top: 30px; scroll-margin-top: 16px; }
 .section > h2 { margin: 0 0 14px; font: 600 var(--t-lg)/1.25 var(--font-display); }
 
 .prose { font-variant-numeric: normal; line-height: 1.6; }   /* running text reads better with proportional figures */
