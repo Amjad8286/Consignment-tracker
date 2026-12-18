@@ -126,7 +126,7 @@ a { color: var(--carbon); text-underline-offset: 2px; }
 .section > h2 { margin: 0 0 14px; font: 600 var(--t-lg)/1.25 var(--font-display); }
 
 .prose { font-variant-numeric: normal; line-height: 1.6; }   /* running text reads better with proportional figures */
-.prose p, .prose ul, .prose ol { margin: 0 0 14px; max-width: 68ch; }
+.prose p, .prose ul, .prose ol { margin: 0 0 14px}
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li { margin-bottom: 6px; }
 .prose li::marker { color: var(--muted); }
