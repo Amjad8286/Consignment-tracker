@@ -36,7 +36,7 @@
 .chip:hover { border-color: var(--carbon); color: var(--carbon); }
 
 /* ── results ─────────────────────────────── */
-.results { margin-top: 36px; }
+.results { margin-top: 20px; }
 .summary {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
   margin-bottom: 18px;
