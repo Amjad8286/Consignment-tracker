@@ -15,7 +15,7 @@
   <div class="wrap">
     <div class="foot-cols">
       <div>
-        <h2 class="foot-title">Tirupati Courier Tracker</h2>
+        <h2 class="foot-title">AWB Tracker</h2>
         <p>This website was developed solely to provide convenient tracking for your Shree Tirupati Courier shipments. The single purpose of this AWB Tracker is to allow you to check your delivery status easily.</p>
         <p>If any individual, company, or legal entity has any concerns or issues regarding the domain name or website, please <a href="contact.html">contact us.</a></p>
         </div>
