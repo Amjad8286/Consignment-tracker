@@ -188,7 +188,7 @@ a { color: var(--carbon); text-underline-offset: 2px; }
 .doc > section:last-child > :last-child { margin-bottom: 0; }
 
 /* Contact: the form beside the contact details */
-.contact-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; margin-top: 28px; }
+/*.contact-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; margin-top: 28px; }  */
 
 /* ── forms ─────────────────────────────── */
 .field { margin: 0 0 20px; }
